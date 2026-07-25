@@ -264,10 +264,7 @@ Desde la sidebar del chat, hacé clic en el botón de nuevo grupo. Se abre un di
 Desarrollador Full Stack con experiencia en React, .NET y arquitecturas orientadas a eventos con WebSockets.
 
 - GitHub: [@WalterDuchi](https://github.com/Walter-Duchi)
-- LinkedIn: [linkedin.com/in/walter-duchi](https://www.linkedin.com/in/walter-duchi/)
-- Portafolio Profesional: [Walter Duchi](https://portafolio-theta-ten-87.vercel.app/)
-- Correo: [waltduchi@gmail.com](mailto:waltduchi@gmail.com)
-- WhatsApp: [+593 993 516 268](https://wa.me/593993516268) 
+- LinkedIn: [linkedin.com/in/walterduchi](https://www.linkedin.com/in/walter-duchi/)
 
 ---
 
