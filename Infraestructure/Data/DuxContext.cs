@@ -1,6 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using Infraestructure.Models;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infraestructure.Data;
@@ -29,7 +29,6 @@ public partial class DuxContext : DbContext
     public virtual DbSet<UserSession> UserSessions { get; set; }
 
     // OnConfiguring eliminado porque la configuración se inyecta mediante DI.
-    }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<ChatGroup>(entity =>

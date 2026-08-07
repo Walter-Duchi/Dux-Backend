@@ -1,7 +1,7 @@
-﻿using Application.DTOs;
+using Application.DTOs;
 using Application.Interfaces;
 using Infraestructure.Data;
-using Infraestructure.Models;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 namespace Infrastructure.Services;
 

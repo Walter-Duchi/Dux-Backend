@@ -1,7 +1,7 @@
-﻿using Application.DTOs;
+using Application.DTOs;
 using Application.Interfaces;
 using Infraestructure.Data;
-using Infraestructure.Models;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 namespace Infrastructure.Services;
 
@@ -13,14 +13,12 @@ public class ChatGroupService : IChatGroupService
 
     public async Task<ChatGroupDto> CreateGroup(ChatGroupDto groupDto, Guid creatorId)
     {
-        // Validar que haya al menos 2 miembros adicionales (mínimo 3 contando al creador)
         var allMembers = new List<Guid> { creatorId };
         if (groupDto.MemberIds != null)
         {
             allMembers.AddRange(groupDto.MemberIds);
         }
 
-        // Eliminar duplicados
         allMembers = allMembers.Distinct().ToList();
 
         if (allMembers.Count < 3)
@@ -28,7 +26,6 @@ public class ChatGroupService : IChatGroupService
             throw new Exception("Un grupo debe tener al menos 3 miembros (incluyendo al creador)");
         }
 
-        // Verificar que todos los miembros existan
         var existingUsers = await _context.Users
             .Where(u => allMembers.Contains(u.Id))
             .Select(u => u.Id)
@@ -51,7 +48,6 @@ public class ChatGroupService : IChatGroupService
         _context.ChatGroups.Add(group);
         await _context.SaveChangesAsync();
 
-        // Agregar miembros al grupo
         foreach (var memberId in allMembers)
         {
             var member = new GroupMember
@@ -147,13 +143,11 @@ public class ChatGroupService : IChatGroupService
 
     public async Task<bool> AddUserToGroup(Guid groupId, Guid userId)
     {
-        // Verificar si el usuario ya es miembro
         var existing = await _context.GroupMembers
             .FirstOrDefaultAsync(gm => gm.GroupId == groupId && gm.UserId == userId);
 
         if (existing != null) return false;
 
-        // Verificar que el usuario exista
         var userExists = await _context.Users.AnyAsync(u => u.Id == userId);
         if (!userExists) return false;
 
@@ -227,7 +221,6 @@ public class ChatGroupService : IChatGroupService
 
         if (globalGroup == null)
         {
-            // Crear grupo global
             var admin = await _context.Users.FirstOrDefaultAsync(u => u.Username == "admin");
             if (admin == null)
             {
@@ -246,7 +239,6 @@ public class ChatGroupService : IChatGroupService
             _context.ChatGroups.Add(globalGroup);
             await _context.SaveChangesAsync();
 
-            // Agregar a todos los usuarios activos al grupo global
             var activeUsers = await _context.Users
                 .Where(u => u.IsActive == true)
                 .Select(u => u.Id)

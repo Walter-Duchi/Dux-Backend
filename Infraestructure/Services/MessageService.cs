@@ -1,7 +1,7 @@
-﻿using Application.DTOs;
+using Application.DTOs;
 using Application.Interfaces;
 using Infraestructure.Data;
-using Infraestructure.Models;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 namespace Infrastructure.Services;
 
@@ -13,7 +13,6 @@ public class MessageService : IMessageService
 
     public async Task<MessageDto> SendPrivateMessage(MessageDto messageDto)
     {
-        // Verificar que el receptor exista
         var receiver = await _context.Users.FindAsync(messageDto.ReceiverId);
         if (receiver == null)
         {
@@ -48,7 +47,6 @@ public class MessageService : IMessageService
 
     public async Task<MessageDto> SendGroupMessage(MessageDto messageDto)
     {
-        // Verificar que el grupo exista y que el usuario sea miembro
         var group = await _context.ChatGroups.FindAsync(messageDto.GroupId);
         if (group == null)
         {
