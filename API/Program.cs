@@ -26,8 +26,8 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
             "https://dux-nine.vercel.app",     // tu frontend
             "http://dux-nine.vercel.app",
-            "https://dux.somee.com",           // tu backend
-            "http://dux.somee.com"
+            "https://dux.runasp.net",           // tu backend
+            "http://dux.runasp.net"
         )
         .AllowAnyMethod()
         .AllowAnyHeader()
